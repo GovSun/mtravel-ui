@@ -1,0 +1,51 @@
+import{r as U,j as u}from"./iframe-YIJmw91d.js";import{c as W}from"./cx-2dOUpm6k.js";import{P as $}from"./Pressable-ClRyiCul.js";import{g as G}from"./date-DV2FWRgl.js";import{C as g}from"./Caption-C2s5GTuV.js";import{O as a}from"./zhd-orders-CXSRyZqZ.js";const Y="_card_igit5_5",K="_photo_igit5_48",V="_img_igit5_57",X="_column_igit5_65",Z="_texts_igit5_72",J="_title_igit5_78",Q="_meta_igit5_87",u4="_bottom_igit5_96",e4="_price_igit5_103",t4="_plate_igit5_111",a4="_sr_igit5_159",t={card:Y,photo:K,img:V,column:X,texts:Z,title:J,meta:Q,bottom:u4,price:e4,plate:t4,sr:a4},L={warning:"Ожидает оплаты",success:"Куплено",default:"Поездка завершена",refunded:"Возвращён",error:"Отменён"},s4=e=>typeof e=="string"||typeof e=="number"?String(e):null,r4=e=>{const o=s4(e);return o==null?null:o.replace(/\s*⃀/g," сом")},r=U.forwardRef(function({title:o,dateTime:s,passengers:P,price:f,status:d="warning",statusLabel:T,timerSeconds:E,image:A,onOpen:k,className:q,style:H,...I},M){const h=r4(f),m=u.jsx("span",{className:t.sr,children:", "}),B=T??L[d],z=E!=null&&d==="warning"&&T==null?`${B} · ${G(E)}`:B;return u.jsxs($,{ref:M,...I,onClick:k,className:W(t.card,q),style:H,"data-status":d,"data-state":d,children:[u.jsx("span",{className:t.photo,children:A&&u.jsx("img",{className:t.img,src:A,alt:"",draggable:!1})}),u.jsxs("span",{className:t.column,children:[u.jsxs("span",{className:t.texts,children:[u.jsx("span",{className:t.title,children:o}),m,u.jsx("span",{className:t.meta,children:s}),m,u.jsx("span",{className:t.meta,children:P}),m]}),u.jsxs("span",{className:t.bottom,children:[u.jsxs("span",{className:t.price,children:[u.jsx("span",{"aria-hidden":h!=null||void 0,children:f}),h!=null&&u.jsx("span",{className:t.sr,children:h})]}),m,u.jsx("span",{className:t.plate,"data-status":d,children:z})]})]})]})});r.__docgenInfo={description:"Train order card of the list «Мои заказы» (Figma train_order_card 1335:40707, library set 1421:23): a 92 px photo on the left,\na column on the right with the route, the departure line and the passengers line, and a bottom row with the sum and the status plate.\nFluid width, height 116. The whole card is the target: a button (`onOpen`) or a link (`href`); it gives under the finger on pointer-down.\nThe plate is not tappable. Its colour carries the status: `data-status` on the root.\nThe accessible name is the content with hidden commas between the lines and «223 сом» read for «223 ⃀»; the visible text is all in the name.",methods:[],displayName:"TrainOrderCard",props:{title:{required:!0,tsType:{name:"ReactNode"},description:"Route: «Бишкек — Балыкчы». IM-14 S."},dateTime:{required:!0,tsType:{name:"ReactNode"},description:"Line 1, departure: «сб, 20 июн, 07:45». IM-12 R, `text/tertiary`."},passengers:{required:!0,tsType:{name:"ReactNode"},description:"Line 2: «2 пассажира», «6 пассажиров», «1 пассажир». IM-12 R, `text/tertiary`."},price:{required:!0,tsType:{name:"ReactNode"},description:"The sum, IM-18 B: «223 ⃀»."},status:{required:!1,tsType:{name:"union",raw:"'warning' | 'success' | 'default' | 'refunded' | 'error'",elements:[{name:"literal",value:"'warning'"},{name:"literal",value:"'success'"},{name:"literal",value:"'default'"},{name:"literal",value:"'refunded'"},{name:"literal",value:"'error'"}]},description:"Status of the order.",defaultValue:{value:"'warning'",computed:!1}},statusLabel:{required:!1,tsType:{name:"ReactNode"},description:"Plate text. Default: from `status`."},timerSeconds:{required:!1,tsType:{name:"number"},description:'Seconds left to pay. With `status="warning"` the plate reads «Ожидает оплаты · 14:12». The list does not pass it (docs/zhd/13: no timer in the list); the order screen does.'},image:{required:!1,tsType:{name:"string"},description:"Photo URL, 92 × 92, radius 12. Without it the tile stays a sunken grey."},onOpen:{required:!1,tsType:{name:"signature",type:"function",raw:"() => void",signature:{arguments:[],return:{name:"void"}}},description:"Opens the order. Without `onOpen` and `href` the card is static."},className:{required:!1,tsType:{name:"string"},description:""},style:{required:!1,tsType:{name:"CSSProperties"},description:""}}};const{expect:c,fn:p,userEvent:n4,within:i4}=__STORYBOOK_MODULE_TEST__,o4=e=>`https://www.figma.com/design/YN4XIpoMGk09u9ylBtDL3o/ЖД-Поезда?node-id=${e}`,d4={title:"Components/ЖД/TrainOrderCard",tags:["status:new"],component:r,parameters:{layout:"fullscreen",design:{type:"figma",url:o4("1335-40707")}},args:{title:a[0].title,dateTime:a[0].dateTime,passengers:a[0].passengers,price:a[0].price,image:a[0].image,status:"warning",onOpen:p()},argTypes:{status:{control:"inline-radio",options:["warning","success","default","refunded","error"]},statusLabel:{control:"text"},timerSeconds:{control:"number"},title:{control:"text"},dateTime:{control:"text"},passengers:{control:"text"},price:{control:"text"},image:{control:!1},onOpen:{control:!1},forcePressed:{control:!1}}},x=({children:e})=>u.jsx("div",{style:{width:393,maxWidth:"100%",boxSizing:"border-box",padding:16,background:"var(--color-bg-sunken-subtle)",display:"grid",gap:12},children:e}),l={render:e=>u.jsx(x,{children:u.jsx(r,{...e})})},c4=["warning","success","default","refunded","error"],n={name:"Все состояния",parameters:{controls:{disable:!0}},render:()=>u.jsxs(x,{children:[c4.map(e=>u.jsxs("div",{style:{display:"grid",gap:4},children:[u.jsx(g,{children:L[e]}),u.jsx(r,{title:"Бишкек — Балыкчы",dateTime:"сб, 20 июн, 07:45",passengers:"2 пассажира",price:"223 ⃀",image:a[0].image,status:e,onOpen:p()})]},e)),u.jsx(g,{children:"Таймер (экран «Мой заказ»): Ожидает оплаты · 14:12"}),u.jsx(r,{title:"Бишкек — Балыкчы",dateTime:"сб, 20 июн, 07:45",passengers:"2 пассажира",price:"223 ⃀",image:a[0].image,status:"warning",timerSeconds:852,onOpen:p()}),u.jsx(g,{children:"Нажата"}),u.jsx(r,{title:"Бишкек — Балыкчы",dateTime:"сб, 20 июн, 07:45",passengers:"6 пассажиров",price:"6 700 ⃀",image:a[0].image,status:"success",onOpen:p(),forcePressed:!0}),u.jsx(g,{children:"Без фото и без действия (статичная)"}),u.jsx(r,{title:"Бишкек — Балыкчы",dateTime:"сб, 20 июн, 07:45",passengers:"2 пассажира",price:"223 ⃀",status:"default"})]})},i={name:"Кейсы · ЖД — Мои заказы",parameters:{controls:{disable:!0}},render:()=>u.jsx(x,{children:a.map(e=>u.jsx(r,{title:e.title,dateTime:e.dateTime,passengers:e.passengers,price:e.price,image:e.image,status:e.status,statusLabel:e.statusLabel,onOpen:p(),"data-order":e.id},e.id))}),play:async({canvasElement:e})=>{const s=i4(e).getAllByRole("button");await c(s).toHaveLength(a.length),await c(s[0]).toHaveAttribute("data-status","warning"),await c(s[3]).toHaveAttribute("data-status","default"),await c(s[4]).toHaveAttribute("data-status","refunded"),await c(s[0]).toHaveTextContent("Ожидает оплаты"),await n4.click(s[0])}},l4=["Playground","States","CaseOrders"];var _,C,y;l.parameters={...l.parameters,docs:{...(_=l.parameters)==null?void 0:_.docs,source:{originalSource:`{
+  render: args => <Screen>
+      <TrainOrderCard {...args} />
+    </Screen>
+}`,...(y=(C=l.parameters)==null?void 0:C.docs)==null?void 0:y.source}}};var w,S,b,O,D;n.parameters={...n.parameters,docs:{...(w=n.parameters)==null?void 0:w.docs,source:{originalSource:`{
+  name: 'Все состояния',
+  parameters: {
+    controls: {
+      disable: true
+    }
+  },
+  render: () => <Screen>
+      {STATUSES.map(s => <div key={s} style={{
+      display: 'grid',
+      gap: 4
+    }}>
+          <Caption>{TRAIN_ORDER_STATUS_LABEL[s]}</Caption>
+          <TrainOrderCard title="Бишкек — Балыкчы" dateTime="сб, 20 июн, 07:45" passengers="2 пассажира" price="223 ⃀" image={ORDERS[0]!.image} status={s} onOpen={fn()} />
+        </div>)}
+      <Caption>Таймер (экран «Мой заказ»): Ожидает оплаты · 14:12</Caption>
+      <TrainOrderCard title="Бишкек — Балыкчы" dateTime="сб, 20 июн, 07:45" passengers="2 пассажира" price="223 ⃀" image={ORDERS[0]!.image} status="warning" timerSeconds={852} onOpen={fn()} />
+      <Caption>Нажата</Caption>
+      <TrainOrderCard title="Бишкек — Балыкчы" dateTime="сб, 20 июн, 07:45" passengers="6 пассажиров" price="6 700 ⃀" image={ORDERS[0]!.image} status="success" onOpen={fn()} forcePressed />
+      <Caption>Без фото и без действия (статичная)</Caption>
+      <TrainOrderCard title="Бишкек — Балыкчы" dateTime="сб, 20 июн, 07:45" passengers="2 пассажира" price="223 ⃀" status="default" />
+    </Screen>
+}`,...(b=(S=n.parameters)==null?void 0:S.docs)==null?void 0:b.source},description:{story:`Статусы списка (docs/zhd/13): Ожидает оплаты (оранжевая), Куплено (зелёная), Поездка завершена (серая), Возвращён (светло-красная),
+Отменён (красная). Таймер «Ожидает оплаты · 14:12» — только на экране «Мой заказ» (docs/zhd/14), здесь для проверки формата. Плюс нажатие.`,...(D=(O=n.parameters)==null?void 0:O.docs)==null?void 0:D.description}}};var F,v,j,R,N;i.parameters={...i.parameters,docs:{...(F=i.parameters)==null?void 0:F.docs,source:{originalSource:`{
+  name: 'Кейсы · ЖД — Мои заказы',
+  parameters: {
+    controls: {
+      disable: true
+    }
+  },
+  render: () => <Screen>
+      {ORDERS.map(o => <TrainOrderCard key={o.id} title={o.title} dateTime={o.dateTime} passengers={o.passengers} price={o.price} image={o.image} status={o.status} statusLabel={o.statusLabel} onOpen={fn()} data-order={o.id} />)}
+    </Screen>,
+  play: async ({
+    canvasElement
+  }) => {
+    const canvas = within(canvasElement);
+    const cards = canvas.getAllByRole('button');
+    await expect(cards).toHaveLength(ORDERS.length);
+    await expect(cards[0]).toHaveAttribute('data-status', 'warning');
+    await expect(cards[3]).toHaveAttribute('data-status', 'default');
+    await expect(cards[4]).toHaveAttribute('data-status', 'refunded');
+    await expect(cards[0]).toHaveTextContent('Ожидает оплаты');
+    await userEvent.click(cards[0]!);
+  }
+}`,...(j=(v=i.parameters)==null?void 0:v.docs)==null?void 0:j.source},description:{story:`«Мои заказы» (docs/zhd/13): шесть карточек в порядке макета. Строки не меняются от статуса, меняется только плашка.
+Поезд и класс в списке не показываем (docs/zhd/13: поезд — на экране «Мой заказ»).`,...(N=(R=i.parameters)==null?void 0:R.docs)==null?void 0:N.description}}};const T4=Object.freeze(Object.defineProperty({__proto__:null,CaseOrders:i,Playground:l,States:n,__namedExportsOrder:l4,default:d4},Symbol.toStringTag,{value:"Module"}));export{i as C,l as P,n as S,T4 as T};

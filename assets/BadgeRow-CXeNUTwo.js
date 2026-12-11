@@ -1,0 +1,1 @@
+import{j as t}from"./iframe-YIJmw91d.js";import{c as s}from"./cx-2dOUpm6k.js";const r="_row_1hoqm_5",a={row:r};function n({className:o,...e}){return t.jsx("span",{...e,className:s(a.row,o)})}n.__docgenInfo={description:"Internal: the badge strip 9 px above the top edge of a card. The parent must be `position: relative`.",methods:[],displayName:"BadgeRow"};export{n as B};
