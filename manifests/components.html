@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">3/76 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">5/76 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/76 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">2/439 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">14/439 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">80 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">3/76 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">5/76 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/76 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">2/443 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">14/443 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">80 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.8s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>2.8s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -4150,7 +4150,7 @@ import { fn } from 'storybook/test';</code></pre>
     &lt;div style={{ display: &#39;grid&#39;, gap: 16, paddingBottom: 96 }}&gt;
       &lt;div style={{ display: &#39;grid&#39;, gridTemplateColumns: &#39;1fr 1fr&#39;, gap: 8 }}&gt;
         &lt;FieldBox label=&quot;Когда&quot; value={start &amp;&amp; formatDate(start, { weekday: true })} /&gt;
-        &lt;FieldBox label=&quot;Обратно&quot; value={end &amp;&amp; formatDate(end, { weekday: true })} /&gt;
+        &lt;FieldBox label=&quot;Обратно&quot; value={end &amp;&amp; formatDate(end, { weekday: true, from: start })} /&gt;
       &lt;/div&gt;
       &lt;Calendar
         mode=&quot;range&quot;
@@ -4287,7 +4287,7 @@ const [period, setPeriod] = useState&lt;CalendarRange&gt;({ start: null, end: nu
 - Клавиатура: стрелки по дням и неделям, Home и End — к началу и концу недели, PageUp и PageDown — на тот же день соседнего месяца (если он виден). Одна точка табуляции — «Обратно», или «Когда», если его ещё нет.
 - Скринридер слышит период после каждого выбора («Выбран период: 16 — 25 янв»), у дней сказано «начало периода», «конец периода» или «в периоде».
 
-Кнопка внизу экрана (панель с кнопкой) не входит в календарь: её текст выбирает экран. По макету: «Без обратного билета», если выбрана только дата «Когда»; «Выбрать 16 — 25 янв», если выбраны обе. Формат даты берётся из `formatDateRange`.
+Кнопка внизу экрана (панель с кнопкой) не входит в календарь: её текст выбирает экран. По макету: «Без обратного билета», если выбрана только дата «Когда»; «Выбрать 16 — 25 янв», если выбраны обе. Формат даты берётся из `formatDateRange`: год появляется, только если поездка через Новый год, — «Выбрать 28 дек — 9 янв 2027».
 
 &lt;Canvas of={CalendarStories.RoundTripCase} /&gt;
 
@@ -4679,7 +4679,7 @@ import { PaymentCard, PaymentCardGroup } from &#39;@mtravel/ui&#39;;
       <div class="badges">
         <label for="c-9-components-cell-props" class="badge ok as-toggle">20 prop types</label>
         
-        <label for="c-9-components-cell-stories" class="badge ok as-toggle">16 stories</label>
+        <label for="c-9-components-cell-stories" class="badge ok as-toggle">17 stories</label>
         <label for="c-9-components-cell-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
@@ -4762,20 +4762,21 @@ dividerVariant?: &#39;inset&#39; | &#39;full&#39; = &#39;inset&#39;
 forcePressed?: boolean = false
 
 /**
- * Figma Leading = Icon 20 | Icon 32 | Icon 40: the icon (a 24-grid icon that draws with currentColor). Without it, Leading = None.
+ * Figma Leading = Icon 20 | Icon 36 | Icon 40 (Icon 32 in the product): the icon (a 24-grid icon that draws with currentColor). Without it, Leading = None.
  */
 icon?: ReactNode
 
 /**
- * Tile behind the icon. Figma: on for Icon 40, off for Icon 32 — that is the default here too. Icon 20 never has one.
+ * Tile behind the icon. Figma: on for Icon 40, off for Icon 32 / 36 — that is the default here too. Icon 20 never has one.
  */
 iconBackground?: boolean
 
 /**
- * Icon slot size: 32 (default) or 40 — the icon sits in a box with padding 6 / 8; 20 — Figma «Icon 20»: the glyph
- *  alone, no box, so the text starts 12 px after what you see (48 from the edge). With `leading` it is the size of your element.
+ * Icon slot size: 32 (default, the product), 36 (v2, 22 дек 2026: Figma Icon 36 — icon 20 in a 36 box, text at 64, divider
+ *  under the text) or 40 — the icon sits in a box with padding 6 / 8 / 8; 20 — Figma «Icon 20»: the glyph alone, no box, so
+ *  the text starts 12 px after what you see (48 from the edge). With `leading` it is the size of your element (Figma Icon full 36 / 40).
  */
-iconSize?: 20 | 32 | 40 = 32
+iconSize?: 20 | 32 | 36 | 40 = 32
 
 /**
  * Small line above the title, IM-14 R `control/text/secondary` (Figma Center Type = Label + Title).
@@ -4783,8 +4784,9 @@ iconSize?: 20 | 32 | 40 = 32
 label?: ReactNode
 
 /**
- * Figma Leading = Icon full 32 | 40: your own element that fills the whole slot (a flag, a photo, a service tile, an
- *  illustrated icon), sized by `iconSize`. The text starts 12 px after it: 60 / 68 from the edge.
+ * Figma Leading = Icon full 36 | 40: your own element that fills the whole slot (a flag, a photo, a service tile, an
+ *  illustrated icon), sized by `iconSize`. The text starts 12 px after it: 64 / 68 from the edge.
+ *  v2: a flag row is 36 (FlagIcon size 36); the product still has 32 (text at 60) until it moves to v2.
  */
 leading?: ReactNode
 
@@ -4911,7 +4913,8 @@ import { fn } from 'storybook/test';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">The Figma matrix 47:163: Leading None | Icon 32 | Icon 40 × Background × State Default | Shimmer (Sub-cell looks the same).</div>
+              <div class="hint">The Figma matrix 47:163: Leading None | Icon 36 | Icon 40 × Background × State Default | Shimmer (Sub-cell looks the same).
+ v2 (22 дек 2026): the icon row is Icon 36 and the flag row Icon full 36; the product still has 32 — see «В проде · флаг и иконка 32».</div>
               <pre><code>const Variants = () =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: 24 }}&gt;
     {([false, true] as const).map((bg) =&gt; (
@@ -4921,10 +4924,10 @@ import { fn } from 'storybook/test';</code></pre>
           &lt;div key={String(skeleton)} style={{ display: &#39;grid&#39;, gap: 4 }}&gt;
             &lt;Caption&gt;{skeleton ? &#39;State = Shimmer&#39; : &#39;State = Default&#39;}&lt;/Caption&gt;
             &lt;Cell title=&quot;Заголовок&quot; background={bg} skeleton={skeleton} disclosure /&gt;
-            &lt;Cell title=&quot;Заголовок&quot; icon={&lt;ClockNineIcon /&gt;} iconSize={32} background={bg} skeleton={skeleton} disclosure /&gt;
+            &lt;Cell title=&quot;Заголовок&quot; icon={&lt;ClockNineIcon /&gt;} iconSize={36} background={bg} skeleton={skeleton} disclosure /&gt;
             &lt;Cell title=&quot;Заголовок&quot; icon={&lt;ClockNineIcon /&gt;} iconSize={40} background={bg} skeleton={skeleton} disclosure /&gt;
             &lt;Cell title=&quot;Icon 20: текст в 12 от иконки&quot; icon={&lt;ClockNineIcon /&gt;} iconSize={20} background={bg} skeleton={skeleton} disclosure /&gt;
-            {!skeleton &amp;&amp; &lt;Cell title=&quot;Icon full 32: флаг на весь слот&quot; leading={&lt;FlagIcon country={FLAG} size={32} /&gt;} iconSize={32} background={bg} disclosure /&gt;}
+            {!skeleton &amp;&amp; &lt;Cell title=&quot;Icon full 36: флаг на весь слот&quot; leading={&lt;FlagIcon country={FLAG} size={36} /&gt;} iconSize={36} background={bg} disclosure /&gt;}
             {!skeleton &amp;&amp; &lt;Cell title=&quot;Icon full 40&quot; leading={&lt;FlagIcon country={FLAG} size={40} /&gt;} iconSize={40} background={bg} disclosure /&gt;}
           &lt;/div&gt;
         ))}
@@ -4940,14 +4943,37 @@ import { fn } from 'storybook/test';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Leading = Icon 20 and Icon full 32 / 40 (Figma 2026-11-20): the text is always 12 px after what you see — 48 from
-the edge with a bare 20 px icon, 60 / 68 with an element on the whole slot. A divider starts under the text.</div>
+              <div class="hint">Leading = Icon 20, Icon 36 and Icon full 36 / 40 (Figma 2026-11-20; icon and flag 36 since 22 дек 2026): 48 from the edge with a
+bare 20 px icon, 64 with the 36 slot (icon or flag), 68 with the 40 element. A divider starts under the text.</div>
               <pre><code>const LeadingGap = () =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: 4 }}&gt;
     &lt;Cell title=&quot;Трансфер&quot; subtitle=&quot;Icon 20&quot; icon={&lt;ClockNineIcon /&gt;} iconSize={20} divider /&gt;
-    &lt;Cell title=&quot;Кыргызстан&quot; subtitle=&quot;Icon full 32&quot; leading={&lt;FlagIcon country={FLAG} size={32} /&gt;} iconSize={32} divider /&gt;
+    &lt;Cell title=&quot;Кыргызстан&quot; subtitle=&quot;Icon full 36&quot; leading={&lt;FlagIcon country={FLAG} size={36} /&gt;} iconSize={36} divider /&gt;
     &lt;Cell title=&quot;Кыргызстан&quot; subtitle=&quot;Icon full 40&quot; leading={&lt;FlagIcon country={FLAG} size={40} /&gt;} iconSize={40} divider /&gt;
-    &lt;Cell title=&quot;Для сравнения: Icon 32&quot; subtitle=&quot;иконка 20 в боксе 32&quot; icon={&lt;ClockNineIcon /&gt;} iconSize={32} divider /&gt;
+    &lt;Cell title=&quot;Трансфер&quot; subtitle=&quot;Icon 36: иконка 20 в боксе 36&quot; icon={&lt;ClockNineIcon /&gt;} iconSize={36} divider /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">В проде · флаг и иконка 32</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The product version (v1): flag and icon rows at 32 — text at 60 (56 on a card), row 48. Until the product moves to v2.</div>
+              <pre><code>const ProdFlag32 = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gap: 12 }}&gt;
+    &lt;div style={{ display: &#39;grid&#39; }}&gt;
+      &lt;Cell title=&quot;Кыргызстан&quot; subtitle=&quot;Icon full 32&quot; leading={&lt;FlagIcon country={FLAG} size={32} /&gt;} iconSize={32} disclosure divider /&gt;
+      &lt;Cell title=&quot;Казахстан&quot; leading={&lt;FlagIcon country=&quot;kz&quot; size={32} /&gt;} iconSize={32} disclosure /&gt;
+    &lt;/div&gt;
+    &lt;div style={{ display: &#39;grid&#39; }}&gt;
+      &lt;Cell title=&quot;Трансфер&quot; subtitle=&quot;Icon 32&quot; icon={&lt;ClockNineIcon /&gt;} iconSize={32} disclosure divider /&gt;
+    &lt;/div&gt;
+    &lt;div style={{ padding: &#39;0 16px&#39; }}&gt;
+      &lt;Cell background title=&quot;Узбекистан&quot; leading={&lt;FlagIcon country=&quot;uz&quot; size={32} /&gt;} iconSize={32} disclosure /&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 );</code></pre>
               
@@ -5238,20 +5264,23 @@ Type «Title 15», main component IM-16 M): kept IM-16 M here.</div>
                 <span class="badge ok">doc ok</span>
               </div>
               <div class="hint">./src/components/Cell/Cell.mdx</div>
-              <div># Cell Строка списка: иконка или флаг слева, текст по центру, действие справа. Из неё собр...</div>
+              <div># Cell Иконка и флаг в строке стали 36 вместо 32 (Leading = Icon 36 и Icon full 36): текст...</div>
               <div class="mdx-content"><pre><code>import { Meta, Canvas, Controls } from &#39;@storybook/addon-docs/blocks&#39;;
 import * as CellStories from &#39;./Cell.stories&#39;;
 import { MotionTokens, UsedTokens } from &#39;../../docs/DocTables&#39;;
 import css from &#39;./Cell.module.css?raw&#39;;
 import centerCss from &#39;./CellCenter.module.css?raw&#39;;
+import { Status } from &#39;../../stories/kit/Status&#39;;
 
 &lt;Meta of={CellStories} /&gt;
 
 # Cell
 
+&lt;Status value=&quot;changed&quot; since=&quot;22 дек 2026&quot; prodStory=&quot;components-cell--prod-flag-32&quot;&gt;Иконка и флаг в строке стали 36 вместо 32 (Leading = Icon 36 и Icon full 36): текст начинается с 64, на карточке с 60, строка с одним заголовком 52. Строки с Icon 20 и Icon 40 не изменились.&lt;/Status&gt;
+
 Строка списка: иконка или флаг слева, текст по центру, действие справа. Из неё собраны история поиска, «Популярные направления», участники со счётчиком, фильтры, детали заказа. Когда строка — это просто кнопка «Применить» или карточка с картинкой, Cell не нужна.
 
-Figma: [Cell 47:163](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Design-System---Mtravel-2.0?node-id=47-163): Leading None | Icon 20 | Icon 32 | Icon 40 | Icon full 32 | Icon full 40 × Background × Sub-cell × State Default | Shimmer, булевы Divider и Disclosure. Части: [Center](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Design-System---Mtravel-2.0?node-id=45-105), [Disclosure](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Design-System---Mtravel-2.0?node-id=46-102), [Leading icon](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Design-System---Mtravel-2.0?node-id=168-18687) ([описание](?path=/docs/components-cell-disclosure--документация)).
+Figma: [Cell 47:163](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Design-System---Mtravel-2.0?node-id=47-163): Leading None | Icon 20 | Icon 36 | Icon 40 | Icon full 36 | Icon full 40 × Background × Sub-cell × State Default | Shimmer, булевы Divider и Disclosure. Части: [Center](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Design-System---Mtravel-2.0?node-id=45-105), [Disclosure](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Design-System---Mtravel-2.0?node-id=46-102), [Leading icon](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Design-System---Mtravel-2.0?node-id=168-18687) ([описание](?path=/docs/components-cell-disclosure--документация)).
 
 &lt;Canvas of={CellStories.Playground} /&gt;
 &lt;Controls of={CellStories.Playground} /&gt;
@@ -5293,15 +5322,19 @@ import { Cell, CellDisclosure, LocationPinIcon } from &#39;@mtravel/ui&#39;;
 
 ### Зазор до текста
 
-Зазор 12 считается от того, что видно. Иконка в боксе 32 или 40 стоит со своими полями 6 / 8, и рядом с текстом это 18–20 px; когда нужен ровный зазор, берите Icon 20 (только иконка) или свой элемент на весь слот (Icon full). У этих строк разделитель начинается под текстом.
+Зазор 12 считается от того, что видно. Иконка в боксе 36 или 40 стоит со своими полями 8, и рядом с текстом это 20 px; когда нужен ровный зазор, берите Icon 20 (только иконка) или свой элемент на весь слот (Icon full). У этих строк разделитель начинается под текстом.
 
 &lt;Canvas of={CellStories.LeadingGap} /&gt;
 
+В проде строки с иконкой и флагом пока 32: текст с 60 (на карточке с 56), строка 48. При переходе на v2 замените в них `iconSize={32}` (и `FlagIcon size={32}` у флага) на 36; `iconSize` без значения — это тоже 32.
+
+&lt;Canvas of={CellStories.ProdFlag32} /&gt;
+
 | Figma | Проп | Заметка |
 | --- | --- | --- |
-| Leading = None / Icon 32 / Icon 40 | `icon` + `iconSize` 32 / 40 | иконка в боксе с полями 6 / 8; у Icon 40 плитка фона включена, у Icon 32 нет, как в Figma |
+| Leading = None / Icon 36 / Icon 40 | `icon` + `iconSize` 36 / 40 | иконка 20 в боксе 36 с полями `spacing/sm` (v2, текст с 64, разделитель под текстом) / иконка 24 в боксе 40; у Icon 40 плитка фона включена, у Icon 36 нет, как в Figma. В проде Icon 32 (`iconSize` 32, по умолчанию) |
 | Leading = Icon 20 | `icon` + `iconSize={20}` | только иконка, без бокса и плитки: текст в 12 px от видимой иконки, с 48 от края (на карточке с 44) |
-| Leading = Icon full 32 / 40 | свой элемент в `leading` + `iconSize` 32 / 40 | флаг, фото, плитка сервиса — на весь слот; текст в 12 px от него, с 60 / 68 (на карточке 56 / 64) |
+| Leading = Icon full 36 / 40 | свой элемент в `leading` + `iconSize` 36 / 40 | флаг (`FlagIcon size={36}`), фото, плитка сервиса — на весь слот; текст в 12 px от него, с 64 / 68 (на карточке 60 / 64) |
 | Background | `background` | карточка со скруглением 20 и заливкой `bg/sunken-subtle`, разделитель `divider/border/on-sunken`; отступы от краёв экрана задаёт экран |
 | Sub-cell | `subCell` | в Figma в состоянии Default выглядит как обычная строка; в коде только `data-sub-cell` |
 | State = Shimmer | `skeleton` | серые полоски вместо текста, один блик на всю строку; строка перестаёт быть кнопкой |
@@ -9278,7 +9311,7 @@ Figma: [Divider 723:398](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Des
     <div class="hint">Document card (Figma document_card 2097:2901, page «Cards»): the data line of a passenger with a document, on its own. Trailing is a
 chevron (opens the data) or dots (the menu of the close circle). It is the filled row of PassengerRow: the same tile, text, paddings,
 tokens and press, so the two components share one implementation.
-Texts are edited in the layers: name, birth date, document · number. A long document line wraps and the card grows.</div>
+Texts are edited in the layers: name, document · number (no birth date since 23 дек 2026). A long document line wraps and the card grows.</div>
     
   </div>
 
@@ -9337,7 +9370,6 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const Playground = () =&gt; &lt;Screen&gt;
     &lt;DocumentCard
         name=&quot;IVANOV IVAN&quot;
-        birthDate=&quot;15 мар 1990&quot;
         document=&quot;id&quot;
         documentNumber=&quot;ID0000001&quot;
         trailing=&quot;chevron&quot;
@@ -9356,12 +9388,12 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const States = () =&gt; (
   &lt;Screen&gt;
     &lt;Caption&gt;ID-паспорт: Chevron, Dots&lt;/Caption&gt;
-    &lt;DocumentCard name=&quot;IVANOV IVAN&quot; birthDate=&quot;15 мар 1990&quot; document=&quot;id&quot; documentNumber=&quot;ID0000001&quot; onPress={fn()} onTrailingPress={fn()} /&gt;
-    &lt;DocumentCard name=&quot;IVANOV IVAN&quot; birthDate=&quot;15 мар 1990&quot; document=&quot;id&quot; documentNumber=&quot;ID0000001&quot; trailing=&quot;dots&quot; onPress={fn()} onTrailingPress={fn()} /&gt;
+    &lt;DocumentCard name=&quot;IVANOV IVAN&quot; document=&quot;id&quot; documentNumber=&quot;ID0000001&quot; onPress={fn()} onTrailingPress={fn()} /&gt;
+    &lt;DocumentCard name=&quot;IVANOV IVAN&quot; document=&quot;id&quot; documentNumber=&quot;ID0000001&quot; trailing=&quot;dots&quot; onPress={fn()} onTrailingPress={fn()} /&gt;
     &lt;Caption&gt;Заграничный паспорт: Chevron&lt;/Caption&gt;
-    &lt;DocumentCard name=&quot;IVANOVA ANNA&quot; birthDate=&quot;2 авг 1992&quot; document=&quot;foreign&quot; documentNumber=&quot;AN0000002&quot; onPress={fn()} /&gt;
+    &lt;DocumentCard name=&quot;IVANOVA ANNA&quot; document=&quot;foreign&quot; documentNumber=&quot;AN0000002&quot; onPress={fn()} /&gt;
     &lt;Caption&gt;Свидетельство о рождении: Dots&lt;/Caption&gt;
-    &lt;DocumentCard name=&quot;IVANOV PETR&quot; birthDate=&quot;3 апр 2018&quot; document=&quot;certificate&quot; documentNumber=&quot;II‑КБ №000001&quot; trailing=&quot;dots&quot; onPress={fn()} onTrailingPress={fn()} /&gt;
+    &lt;DocumentCard name=&quot;IVANOV PETR&quot; document=&quot;certificate&quot; documentNumber=&quot;II‑КБ №000001&quot; trailing=&quot;dots&quot; onPress={fn()} onTrailingPress={fn()} /&gt;
   &lt;/Screen&gt;
 );</code></pre>
               
@@ -9376,7 +9408,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const CaseCloseCircle = () =&gt; (
   &lt;Screen&gt;
     {CLOSE_CIRCLE.map((p) =&gt; (
-      &lt;DocumentCard key={p.id} name={p.name} birthDate={p.birthDate} document={p.document === &#39;foreign&#39; ? &#39;foreign&#39; : p.document} documentNumber={p.documentNumber} trailing=&quot;dots&quot; onPress={fn()} onTrailingPress={fn()} /&gt;
+      &lt;DocumentCard key={p.id} name={p.name} document={p.document === &#39;foreign&#39; ? &#39;foreign&#39; : p.document} documentNumber={p.documentNumber} trailing=&quot;dots&quot; onPress={fn()} onTrailingPress={fn()} /&gt;
     ))}
   &lt;/Screen&gt;
 );</code></pre>
@@ -9406,7 +9438,7 @@ import css from &#39;../PassengerRow/PassengerRow.module.css?raw&#39;;
 
 &lt;Status value=&quot;new&quot; since=&quot;9 дек 2026&quot;&gt;Карточка пассажира с документом (DS document_card, страница «Cards»). Это заполненная строка PassengerRow с шевроном или тремя точками. ЖД её не использует: имена пассажиров в ЖД не вводятся (docs/zhd/10). Используется в Авиа.&lt;/Status&gt;
 
-Карточка документа пассажира: плитка, имя, дата рождения, документ с номером. Справа шеврон (открыть данные) или три точки (меню «Редактировать» / «Удалить»). Дизайн: DS document_card 2097:2901.
+Карточка документа пассажира: плитка, имя, документ с номером (даты рождения нет с 23 дек 2026). Справа шеврон (открыть данные) или три точки (меню «Редактировать» / «Удалить»). Дизайн: DS document_card 2097:2901.
 
 &lt;Canvas of={DocumentCardStories.Playground} /&gt;
 &lt;Controls of={DocumentCardStories.Playground} /&gt;
@@ -9416,8 +9448,8 @@ import css from &#39;../PassengerRow/PassengerRow.module.css?raw&#39;;
 ```tsx
 import { DocumentCard } from &#39;@mtravel/ui&#39;;
 
-&lt;DocumentCard name=&quot;IVANOV IVAN&quot; birthDate=&quot;15 мар 1990&quot; document=&quot;id&quot; documentNumber=&quot;ID0000001&quot; onPress={openData} /&gt;
-&lt;DocumentCard name=&quot;IVANOV PETR&quot; birthDate=&quot;3 апр 2018&quot; document=&quot;certificate&quot; documentNumber=&quot;II‑КБ №000001&quot; trailing=&quot;dots&quot; onTrailingPress={openMenu} /&gt;
+&lt;DocumentCard name=&quot;IVANOV IVAN&quot; document=&quot;id&quot; documentNumber=&quot;ID0000001&quot; onPress={openData} /&gt;
+&lt;DocumentCard name=&quot;IVANOV PETR&quot; document=&quot;certificate&quot; documentNumber=&quot;II‑КБ №000001&quot; trailing=&quot;dots&quot; onTrailingPress={openMenu} /&gt;
 ```
 
 ## Состояния
@@ -12008,8 +12040,9 @@ import { fn } from 'storybook/test';</code></pre>
               
               <div class="hint">«Изменить поиск» (docs 15): the photo header with the Appbar, the search block over it, «Продолжить поиск» under the button.</div>
               <pre><code>const CaseChangeSearch = () =&gt; {
-  const when = formatDate(new Date(2025, 0, 16), { weekday: true, year: &#39;auto&#39;, now: new Date(2025, 0, 16) });
-  const back = formatDate(new Date(2025, 0, 25), { weekday: true, year: &#39;auto&#39;, now: new Date(2025, 0, 16) });
+  const depart = new Date(2025, 0, 16);
+  const when = formatDate(depart, { weekday: true });
+  const back = formatDate(new Date(2025, 0, 25), { weekday: true, from: depart });
   return (
     &lt;div style={{ width: 393, maxWidth: &#39;100%&#39;, boxSizing: &#39;border-box&#39;, overflow: &#39;hidden&#39;, background: &#39;var(--color-bg-surface)&#39; }}&gt;
       &lt;div style={{ position: &#39;relative&#39;, height: 220 }}&gt;
@@ -12203,15 +12236,15 @@ import { FieldWhere } from &#39;@mtravel/ui&#39;;
       <div class="badges">
         <label for="c-30-components-flagicon-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-30-components-flagicon-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-30-components-flagicon-stories" class="badge ok as-toggle">4 stories</label>
         <label for="c-30-components-flagicon-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
     <div class="meta" title="./src/components/FlagIcon/FlagIcon.stories.tsx">components-flagicon · ./src/components/FlagIcon/FlagIcon.stories.tsx</div>
     
-    <div class="hint">flag-icon (Figma 614:10997): Size 40 | 32 × Aspect ratio 4:3 | 1:1.
-The slot is always 32 × 32 or 40 × 40. 1:1: radius 30% of the slot, the flag is scaled to the slot height and
+    <div class="hint">flag-icon (Figma 614:10997): Size 40 | 36 | 32 × Aspect ratio 4:3 | 1:1 (36 only 1:1).
+The slot is always 32 × 32, 36 × 36 or 40 × 40. 1:1: radius 30% of the slot, the flag is scaled to the slot height and
 cropped at the sides. 4:3: 24 × 18 (32 × 24 in the 40 slot), radius 2. A soft white → black «overlay» gradient on
 top gives the flag a little volume (Figma overlay-top-down). `ref` and the rest of the attributes go to the root.</div>
     
@@ -12253,9 +12286,9 @@ country?: keyof typeof FLAG_ASSETS
 label?: string
 
 /**
- * Figma Size: 32 (default) or 40.
+ * Figma Size: 32 (default), 36 or 40. 36 is v2, only 1:1: the flag of a Cell row (Leading = Icon full 36); not in the product yet.
  */
-size?: 32 | 40 = 32
+size?: 32 | 36 | 40 = 32
 
 /**
  * Any other flag image (4:3 artwork). Wins over `country`.
@@ -12272,7 +12305,8 @@ src?: string</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Caption, FlagIcon } from '@mtravel/ui';</code></pre>
+                <pre><code>import { Caption, FlagIcon } from '@mtravel/ui';
+import { Fragment } from 'react';</code></pre>
               </div>
           
           
@@ -12301,6 +12335,31 @@ src?: string</code></pre>
     ))}
     {([&#39;kg&#39;, &#39;kz&#39;, &#39;uz&#39;, &#39;ru&#39;, &#39;tj&#39;, &#39;tr&#39;] as const).map((c) =&gt; (
       &lt;FlagRow key={c} country={c} /&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">v2 · Флаг 36 для строк Cell</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">v2 (22 дек 2026, Figma 614:10997 Size=36px): the flag of a Cell row is 36, only 1:1. 32 and 40 did not change.</div>
+              <pre><code>const Size36 = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gridTemplateColumns: &#39;auto repeat(3, 48px)&#39;, gap: 16, alignItems: &#39;center&#39;, justifyItems: &#39;center&#39; }}&gt;
+    &lt;span /&gt;
+    {[&#39;32&#39;, &#39;36 · v2&#39;, &#39;40&#39;].map((t) =&gt; (
+      &lt;Caption key={t}&gt;{t}&lt;/Caption&gt;
+    ))}
+    {([&#39;kg&#39;, &#39;kz&#39;, &#39;uz&#39;] as const).map((c) =&gt; (
+      &lt;Fragment key={c}&gt;
+        &lt;span className=&quot;im-12-r&quot;&gt;{c.toUpperCase()}&lt;/span&gt;
+        &lt;FlagIcon country={c} size={32} /&gt;
+        &lt;FlagIcon country={c} size={36} data-v2=&quot;&quot; /&gt;
+        &lt;FlagIcon country={c} size={40} /&gt;
+      &lt;/Fragment&gt;
     ))}
   &lt;/div&gt;
 );</code></pre>
@@ -12338,19 +12397,22 @@ src?: string</code></pre>
                 <span class="badge ok">doc ok</span>
               </div>
               <div class="hint">./src/components/FlagIcon/FlagIcon.mdx</div>
-              <div># FlagIcon Флаг страны в строке списка и в тегах. В DS лежат флаги, которые нужны в продук...</div>
+              <div># FlagIcon Добавлен размер 36 (только 1:1): флаг в строке Cell. В проде его ещё нет, там с...</div>
               <div class="mdx-content"><pre><code>import { Meta, Canvas, Controls } from &#39;@storybook/addon-docs/blocks&#39;;
 import * as FlagStories from &#39;./FlagIcon.stories&#39;;
 import { UsedTokens } from &#39;../../docs/DocTables&#39;;
 import css from &#39;./FlagIcon.module.css?raw&#39;;
+import { Status } from &#39;../../stories/kit/Status&#39;;
 
 &lt;Meta of={FlagStories} /&gt;
 
 # FlagIcon
 
+&lt;Status value=&quot;changed&quot; since=&quot;22 дек 2026&quot;&gt;Добавлен размер 36 (только 1:1): флаг в строке Cell. В проде его ещё нет, там строки с флагом 32. Размеры 32 и 40 не изменились.&lt;/Status&gt;
+
 Флаг страны в строке списка и в тегах. В DS лежат флаги, которые нужны в продукте: Кыргызстан, Казахстан, Узбекистан, Россия, Таджикистан, Турция (список «Гражданство» в ЖД). Остальные подключаются через `src`.
 
-Figma: [flag-icon 614:10997](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Design-System---Mtravel-2.0?node-id=614-10997): Size 40 | 32 × Aspect ratio 4:3 | 1:1. Картинки флагов из библиотеки «Country Flag Icons» (Detail Medium, 32 × 24).
+Figma: [flag-icon 614:10997](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Design-System---Mtravel-2.0?node-id=614-10997): Size 40 | 36 | 32 × Aspect ratio 4:3 | 1:1 (36 только 1:1). Картинки флагов из библиотеки «Country Flag Icons» (Detail Medium, 32 × 24).
 
 &lt;Canvas of={FlagStories.Playground} /&gt;
 &lt;Controls of={FlagStories.Playground} /&gt;
@@ -12371,11 +12433,18 @@ import { FlagIcon } from &#39;@mtravel/ui&#39;;
 | Figma | Размер | Скругление |
 | --- | --- | --- |
 | 32 · 1:1 | 32 × 32, флаг обрезан по бокам | 9.6 (30% стороны) |
+| 36 · 1:1 · v2 | 36 × 36, для строк Cell | 10.8 |
 | 40 · 1:1 | 40 × 40 | 12 |
 | 32 · 4:3 | 24 × 18 по центру 32 × 32 | 2 |
 | 40 · 4:3 | 32 × 24 по центру 40 × 40 | 2 |
 
 Сверху лежит мягкий градиент белый 70% → чёрный 30% в режиме Overlay: он придаёт флагу немного объёма (в Figma overlay-top-down).
+
+### Флаг 36 · v2
+
+В строках Cell флаг теперь 36: `&lt;Cell leading={&lt;FlagIcon country=&quot;kg&quot; size={36} /&gt;} iconSize={36} /&gt;`. Для 4:3 размера 36 нет.
+
+&lt;Canvas of={FlagStories.Size36} /&gt;
 
 ## Кейсы
 
@@ -14193,19 +14262,19 @@ import { IconButton, CloseIcon, ArrowIcon } from &#39;@mtravel/ui&#39;;
       <div class="badges">
         <label for="c-36-components-leading-icon-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-36-components-leading-icon-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-36-components-leading-icon-stories" class="badge ok as-toggle">5 stories</label>
         <label for="c-36-components-leading-icon-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
     <div class="meta" title="./src/components/Cell/LeadingIcon.stories.tsx">components-leading-icon · ./src/components/Cell/LeadingIcon.stories.tsx</div>
     
-    <div class="hint">LeadingIcon (Figma «Leading icon» 168:18687, public): Size 20 | 32 | 40 × Background × Skeleton, with an Icon swap.
+    <div class="hint">LeadingIcon (Figma «Leading icon» 168:18687, public): Size 20 | 32 | 36 | 40 × Background × Skeleton, with an Icon swap.
 Size 20 has no tile: Background is ignored there, as in Figma (only Size=20, Background=False exists).
 The glyph colour is `color` (control/icon/secondary) and the icon must draw with `currentColor`: solid icons fill with it,
 linear (outline) icons such as search-alt stroke with it and stay outline (Figma colours by fill, code does not).
 The glyph is control/icon/secondary, the tile bg/sunken-subtle with radius/md. The skeleton is 32 → radius 10,
-40 → radius 12 (Figma 390:605 / 390:607). `ref` and the rest of the attributes go to the root.</div>
+36 and 40 → radius 12 (Figma 390:605 / 2257:1102 / 390:607). `ref` and the rest of the attributes go to the root.</div>
     
   </div>
 
@@ -14240,10 +14309,11 @@ background?: boolean = false
 icon?: ReactNode
 
 /**
- * Figma Size: 32 (icon 20 in a 32 box, padding 6), 40 (icon 24, padding 8) or 20 (the icon alone, no padding, no tile —
- *  Figma «Size=20» 1681:340, used by Cell Leading = Icon 20 so the text sits 12 px from the visible glyph).
+ * Figma Size: 32 (icon 20 in a 32 box, padding 6), 36 (v2, 22 дек 2026: icon 20, padding spacing/sm — the Cell row icon,
+ *  not in the product yet), 40 (icon 24, padding 8) or 20 (the icon alone, no padding, no tile — Figma «Size=20» 1681:340,
+ *  used by Cell Leading = Icon 20 so the text sits 12 px from the visible glyph).
  */
-size?: 20 | 32 | 40 = 32
+size?: 20 | 32 | 36 | 40 = 32
 
 /**
  * Figma Skeleton: a shimmering block instead of the icon.
@@ -14260,7 +14330,8 @@ skeleton?: boolean = false</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Cell, ClockNineIcon, LeadingIcon, LocationPinIcon, SearchIcon } from '@mtravel/ui';
+                <pre><code>import { Caption, Cell, ClockNineIcon, LeadingIcon, LocationPinIcon, SearchIcon } from '@mtravel/ui';
+import { Fragment } from 'react';
 import { LocationPinIcon } from '../../icons';</code></pre>
               </div>
           
@@ -14289,6 +14360,32 @@ import { LocationPinIcon } from '../../icons';</code></pre>
       &lt;LeadingIcon key={`${size}b`} size={size} background icon={&lt;ClockNineIcon /&gt;} /&gt;,
       &lt;LeadingIcon key={`${size}c`} size={size} background skeleton /&gt;,
     ])}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">v2 · Размер 36 для строк Cell</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">v2 (22 дек 2026): Size 36 — the icon of a Cell row (Figma Leading = Icon 36): icon 20, padding spacing/sm, tile radius/md,
+ skeleton radius 12. Next to the 32 of the product and 40.</div>
+              <pre><code>const Size36 = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gridTemplateColumns: &#39;auto repeat(3, 56px)&#39;, gap: 16, alignItems: &#39;center&#39;, justifyItems: &#39;center&#39; }}&gt;
+    &lt;span /&gt;
+    {[&#39;32&#39;, &#39;36 · v2&#39;, &#39;40&#39;].map((t) =&gt; (
+      &lt;Caption key={t}&gt;{t}&lt;/Caption&gt;
+    ))}
+    {([&#39;Без фона&#39;, &#39;С фоном&#39;, &#39;Skeleton&#39;] as const).map((row) =&gt; (
+      &lt;Fragment key={row}&gt;
+        &lt;span className=&quot;im-12-r&quot; style={{ justifySelf: &#39;start&#39; }}&gt;{row}&lt;/span&gt;
+        {([32, 36, 40] as const).map((size) =&gt; (
+          &lt;LeadingIcon key={size} size={size} background={row !== &#39;Без фона&#39;} skeleton={row === &#39;Skeleton&#39;} icon={&lt;ClockNineIcon /&gt;} data-v2={size === 36 || undefined} /&gt;
+        ))}
+      &lt;/Fragment&gt;
+    ))}
   &lt;/div&gt;
 );</code></pre>
               
@@ -14335,19 +14432,22 @@ import { LocationPinIcon } from '../../icons';</code></pre>
                 <span class="badge ok">doc ok</span>
               </div>
               <div class="hint">./src/components/Cell/LeadingIcon.mdx</div>
-              <div># Leading icon Иконка слева в строке, на плитке или без. Её берут Cell, Disclosure и Summa...</div>
+              <div># Leading icon Добавлен размер 36 (иконка 20, отступ `spacing/sm`) — иконка строки Cell (L...</div>
               <div class="mdx-content"><pre><code>import { Meta, Canvas, Controls } from &#39;@storybook/addon-docs/blocks&#39;;
 import * as LeadingStories from &#39;./LeadingIcon.stories&#39;;
 import { UsedTokens } from &#39;../../docs/DocTables&#39;;
+import { Status } from &#39;../../stories/kit/Status&#39;;
 import css from &#39;./LeadingIcon.module.css?raw&#39;;
 
 &lt;Meta of={LeadingStories} /&gt;
 
 # Leading icon
 
+&lt;Status value=&quot;changed&quot; since=&quot;22 дек 2026&quot;&gt;Добавлен размер 36 (иконка 20, отступ `spacing/sm`) — иконка строки Cell (Leading = Icon 36). В проде его ещё нет, там 32. Размеры 20, 32 и 40 не изменились.&lt;/Status&gt;
+
 Иконка слева в строке, на плитке или без. Её берут Cell, Disclosure и SummaryRow, а также Field, Search и Select. Поэтому она экспортируется отдельно.
 
-Figma: [Leading icon 168:18687](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Design-System---Mtravel-2.0?node-id=168-18687): Size 32 | 40 × Background × Skeleton, иконка меняется через instance swap.
+Figma: [Leading icon 168:18687](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Design-System---Mtravel-2.0?node-id=168-18687): Size 20 | 32 | 36 | 40 × Background × Skeleton × Shape, иконка меняется через instance swap. В коде пока нет Shape = Circle.
 
 &lt;Canvas of={LeadingStories.Playground} /&gt;
 &lt;Controls of={LeadingStories.Playground} /&gt;
@@ -14368,10 +14468,22 @@ import { LeadingIcon } from &#39;@mtravel/ui&#39;;
 | Figma | Проп | Размеры |
 | --- | --- | --- |
 | Size 32 | `size={32}` | 32 × 32, отступ 6, иконка 20 |
+| Size 36 · v2 | `size={36}` | 36 × 36, отступ `spacing/sm`, иконка 20 |
 | Size 40 | `size={40}` | 40 × 40, отступ `spacing/sm`, иконка 24 |
 | Background | `background` | плитка `bg/sunken-subtle`, скругление `radius/md` |
-| Skeleton | `skeleton` | блок со скруглением 10 (32) или 12 (40) |
+| Skeleton | `skeleton` | блок со скруглением 10 (32) или 12 (36, 40) |
 | Icon | `icon` | любая иконка, рисующая цветом `currentColor` |
+
+### Размер 36 · v2
+
+Для строк Cell: иконка 20 в боксе 36, текст строки начинается с 64, как у флага 36. В проде пока 32.
+
+```tsx
+&lt;Cell title=&quot;Трансфер&quot; icon={&lt;ClockNineIcon /&gt;} iconSize={36} /&gt;
+&lt;LeadingIcon size={36} background icon={&lt;ClockNineIcon /&gt;} /&gt;
+```
+
+&lt;Canvas of={LeadingStories.Size36} /&gt;
 
 ## Цвет иконки
 
@@ -15640,7 +15752,7 @@ import { OldPrice } from &#39;@mtravel/ui&#39;;
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PassengerRow</h2>
       <div class="badges">
-        <label for="c-41-components-passengerrow-props" class="badge ok as-toggle">18 prop types</label>
+        <label for="c-41-components-passengerrow-props" class="badge ok as-toggle">16 prop types</label>
         
         <label for="c-41-components-passengerrow-stories" class="badge ok as-toggle">4 stories</label>
         <label for="c-41-components-passengerrow-docs" class="badge ok as-toggle">1 doc</label>
@@ -15651,11 +15763,11 @@ import { OldPrice } from &#39;@mtravel/ui&#39;;
     
     <div class="hint">Passenger row (Figma passenger_row 966:43839): Пол × Category × State × Document.
 
- - empty / error: the DS `Cell` (grey tile, title, hint, accent pill «Заполнить») inside a 20 px card. Error only turns the
+ - empty / error: the DS `Cell` (round grey 40 tile, title, hint, accent pill «Заполнить» Size 16) inside a 20 px card. Error only turns the
    hint into «Заполните данные» in the error colour.
- - filled / circle / selected: the document card — a blue tile with the glyph of the passenger, the name, the birth date and
-   the document line, the pencil or the three dots on the right. A Cell cannot carry three lines with the document glyph, so
-   it is its own layout; it takes the same paddings and the same type.
+ - filled / circle / selected: the document card — a round blue 40 tile with the glyph of the passenger, the name and the document
+   line (no birth date since 23 дек 2026), the pencil or the three dots on the right. A Cell cannot carry the document line
+   with its glyph, so it is its own layout; it takes the same paddings and the same type.
  - selected: a 1.5 px accent frame, drawn inside (the card does not grow); the frame fades in and out.
 
 The whole row is the target (a `&lt;button&gt;`); the pencil / dots is a second button above it. Press: the card shrinks on pointer-down.
@@ -15679,26 +15791,16 @@ In the close circle (`circle` ⇄ `selected`) the row is a toggle: `aria-pressed
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
-              <span class="badge ok">18 prop types</span>
+              <span class="badge ok">16 prop types</span>
             </div>
             <pre><code>Component: src/components/PassengerRow/PassengerRow.tsx::PassengerRow</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
- * Data row: «12 янв 2024» → «Дата рождения: 12 янв 2024».
- */
-birthDate?: string
-
-/**
  * Figma Category. Default `adult`.
  */
 category?: &#39;adult&#39; | &#39;child&#39; | &#39;infant&#39; = &#39;adult&#39;
 
 className?: string
-
-/**
- * Replaces the birth line (Figma shows «Ребёнок» there on the master of the child row).
- */
-detail?: ReactNode
 
 /**
  * Figma Document. Default `id` for a data row; ignored by empty and error.
@@ -15796,7 +15898,6 @@ import { fn } from 'storybook/test';</code></pre>
         gender=&quot;male&quot;
         document=&quot;id&quot;
         name=&quot;IVANOV IVAN&quot;
-        birthDate=&quot;15 мар 1990&quot;
         documentNumber=&quot;ID0000001&quot;
         onPress={fn()}
         onTrailingPress={fn()}
@@ -15821,19 +15922,19 @@ import { fn } from 'storybook/test';</code></pre>
         {g.docs.map((d) =&gt; (
           &lt;div key={d} style={{ display: &#39;grid&#39;, gap: 8 }}&gt;
             &lt;Caption&gt;{`${g.label} · ${d}: Заполнен, Близкий круг, Выбран`}&lt;/Caption&gt;
-            &lt;PassengerRow state=&quot;filled&quot; category={g.c} document={d} name={g.name} birthDate={g.birth} documentNumber={g.numbers[d]} onPress={fn()} onTrailingPress={fn()} /&gt;
-            &lt;PassengerRow state=&quot;circle&quot; category={g.c} document={d} name={g.name} birthDate={g.birth} documentNumber={g.numbers[d]} onPress={fn()} onTrailingPress={fn()} /&gt;
-            &lt;PassengerRow state=&quot;selected&quot; category={g.c} document={d} name={g.name} birthDate={g.birth} documentNumber={g.numbers[d]} onPress={fn()} onTrailingPress={fn()} /&gt;
+            &lt;PassengerRow state=&quot;filled&quot; category={g.c} document={d} name={g.name} documentNumber={g.numbers[d]} onPress={fn()} onTrailingPress={fn()} /&gt;
+            &lt;PassengerRow state=&quot;circle&quot; category={g.c} document={d} name={g.name} documentNumber={g.numbers[d]} onPress={fn()} onTrailingPress={fn()} /&gt;
+            &lt;PassengerRow state=&quot;selected&quot; category={g.c} document={d} name={g.name} documentNumber={g.numbers[d]} onPress={fn()} onTrailingPress={fn()} /&gt;
           &lt;/div&gt;
         ))}
       &lt;/div&gt;
     ))}
     &lt;Caption&gt;Пол=Женский · Заполнен&lt;/Caption&gt;
-    &lt;PassengerRow state=&quot;filled&quot; gender=&quot;female&quot; name=&quot;IVANOVA ANNA&quot; birthDate=&quot;2 авг 1992&quot; documentNumber=&quot;ID0000002&quot; onPress={fn()} /&gt;
+    &lt;PassengerRow state=&quot;filled&quot; gender=&quot;female&quot; name=&quot;IVANOVA ANNA&quot; documentNumber=&quot;ID0000002&quot; onPress={fn()} /&gt;
     &lt;Caption&gt;Trailing=Chevron (document_card 2097:2901)&lt;/Caption&gt;
-    &lt;PassengerRow state=&quot;filled&quot; trailing=&quot;chevron&quot; name=&quot;IVANOV IVAN&quot; birthDate=&quot;15 мар 1990&quot; documentNumber=&quot;ID0000001&quot; onPress={fn()} /&gt;
+    &lt;PassengerRow state=&quot;filled&quot; trailing=&quot;chevron&quot; name=&quot;IVANOV IVAN&quot; documentNumber=&quot;ID0000001&quot; onPress={fn()} /&gt;
     &lt;Caption&gt;Нажата&lt;/Caption&gt;
-    &lt;PassengerRow state=&quot;filled&quot; name=&quot;IVANOV IVAN&quot; birthDate=&quot;15 мар 1990&quot; documentNumber=&quot;ID0000001&quot; onPress={fn()} forcePressed /&gt;
+    &lt;PassengerRow state=&quot;filled&quot; name=&quot;IVANOV IVAN&quot; documentNumber=&quot;ID0000001&quot; onPress={fn()} forcePressed /&gt;
     &lt;PassengerRow state=&quot;empty&quot; onFill={fn()} forcePressed /&gt;
   &lt;/div&gt;
 );</code></pre>
@@ -15853,7 +15954,7 @@ import { fn } from 'storybook/test';</code></pre>
     &lt;Screen&gt;
       &lt;SectionTitle size={18}&gt;Пассажиры&lt;/SectionTitle&gt;
       {PASSENGERS_FILLED.map((p) =&gt; (
-        &lt;PassengerRow key={p.id} state=&quot;filled&quot; category={p.category} gender={p.gender} document={p.document} name={p.name} birthDate={p.birthDate} documentNumber={p.documentNumber} onPress={fn()} onTrailingPress={fn()} /&gt;
+        &lt;PassengerRow key={p.id} state=&quot;filled&quot; category={p.category} gender={p.gender} document={p.document} name={p.name} documentNumber={p.documentNumber} onPress={fn()} onTrailingPress={fn()} /&gt;
       ))}
       {PASSENGERS_EMPTY.slice(1).map((p) =&gt; (
         &lt;PassengerRow key={p.id} state={checked ? &#39;error&#39; : &#39;empty&#39;} category={p.category} title={p.title} onFill={fn()} /&gt;
@@ -15887,7 +15988,7 @@ import { fn } from 'storybook/test';</code></pre>
           gender={p.gender}
           document={p.document}
           name={p.name}
-          birthDate={p.birthDate}
+         
           documentNumber={p.documentNumber}
           onPress={() =&gt; toggle(p.id)}
           onTrailingPress={fn()}
@@ -15937,13 +16038,13 @@ import { PassengerRow } from &#39;@mtravel/ui&#39;;
 
 // заполнен: строка открывает форму, карандаш отдельная кнопка
 &lt;PassengerRow
-  state=&quot;filled&quot; gender=&quot;female&quot; name=&quot;IVANOVA ANNA&quot; birthDate=&quot;2 авг 1992&quot;
+  state=&quot;filled&quot; gender=&quot;female&quot; name=&quot;IVANOVA ANNA&quot;
   document=&quot;id&quot; documentNumber=&quot;ID0000002&quot;
   onPress={openForm} onTrailingPress={openForm}
 /&gt;
 
 // выбор из «Близкого круга»
-&lt;PassengerRow state={chosen ? &#39;selected&#39; : &#39;circle&#39;} name={p.name} birthDate={p.birthDate}
+&lt;PassengerRow state={chosen ? &#39;selected&#39; : &#39;circle&#39;} name={p.name}
   document={p.document} documentNumber={p.documentNumber}
   onPress={toggle} onTrailingPress={openMenu} /&gt;
 ```
@@ -15956,11 +16057,11 @@ import { PassengerRow } from &#39;@mtravel/ui&#39;;
 | --- | --- | --- | --- |
 | Не заполнен | `empty` | серая плитка, «Взрослый / Старше 18 лет», пилюля «Заполнить» | пилюля |
 | Ошибка | `error` | то же, подпись «Заполните данные» цветом `control/text/error` | пилюля |
-| Заполнен | `filled` | синяя плитка, имя, дата рождения, документ | карандаш |
+| Заполнен | `filled` | синяя плитка, имя, документ | карандаш |
 | Близкий круг | `circle` | как Заполнен | три точки |
 | Выбран | `selected` | как Близкий круг, рамка 1.5 px `control/border/accent` внутри, строка на 3 px выше | три точки |
 
-Пол (`gender`) выбирает значок взрослого, мужской или женский; у ребёнка и младенца значок один. Подписи для пустой строки по умолчанию: Старше 18 лет, Младше 18 лет, Младше 5 лет (см. вопрос ниже). Свидетельство выводит номер второй строкой, остальные документы «ID-паспорт · ID0000001».
+Пол (`gender`) выбирает значок взрослого, мужской или женский; у ребёнка и младенца значок один. Даты рождения в строке нет (убрана 23 дек 2026): строка 64, со свидетельством 79. Подписи для пустой строки по умолчанию: Старше 18 лет, Младше 18 лет, Младше 5 лет (см. вопрос ниже). Свидетельство выводит номер второй строкой, остальные документы «ID-паспорт · ID0000001».
 
 ## ЖД и Авиа
 
@@ -15969,14 +16070,14 @@ import { PassengerRow } from &#39;@mtravel/ui&#39;;
 
 ## Из чего собрано
 
-- **Не заполнен и Ошибка** собраны из DS `Cell` (плитка в слоте `leading`, название, подпись, `PillButton accent`) внутри карточки с радиусом 20.
-- **Заполнен, Близкий круг, Выбран** это отдельная раскладка. `Cell` не подходит: в центре три-четыре строки с глифом документа перед третьей, плитка стоит на 4 px ниже первой строки, справа отдельная кнопка. Отступы и шрифты те же, что у `Cell` (16 / 8, IM-16 M, IM-14 R).
+- **Не заполнен и Ошибка** собраны из DS `Cell` (круглая плитка 40 в слоте `leading`, `iconSize={40}`, название, подпись, `PillButton accent size={16}`) внутри карточки с радиусом 20.
+- **Заполнен, Близкий круг, Выбран** это отдельная раскладка. `Cell` не подходит: в центре строка документа со своим глифом (у свидетельства ещё строка с номером), круглая плитка 40, отступ слева 12, справа отдельная кнопка. Текст с 64, как у пустой строки. Отступы и шрифты те же, что у `Cell` (16 / 8, IM-16 M, IM-14 R).
 - **Ребёнок**: правый отступ 12 (как в мастере ребёнка 966:43746), у остальных 8.
 
 ## Анимация
 
 - **Нажатие:** вся карточка сжимается до 0.98 при касании, возвращается за 240 мс. Карандаш и точки сжимаются сами (0.88), строка при этом не двигается.
-- **Выбор:** рамка 1.5 px появляется и исчезает за 160 мс. Она нарисована внутрь тенью; высота строки при выборе становится на 3 px больше, как в Figma (86 / 102 вместо 83 / 99). Это разовый сдвиг, не анимируется.
+- **Выбор:** рамка 1.5 px появляется и исчезает за 160 мс. Она нарисована внутрь тенью; высота строки при выборе становится на 3 px больше, как в Figma (67 / 82 вместо 64 / 79). Это разовый сдвиг, не анимируется.
 - **Ошибка:** подпись плавно меняет цвет.
 - **Reduced motion:** сжатия нет, строка бледнеет до `--passenger-row-motion-press-reduced-opacity` (0.85), так же иконка справа; рамка Выбран по-прежнему плавно меняет цвет.
 
@@ -15998,7 +16099,7 @@ import { PassengerRow } from &#39;@mtravel/ui&#39;;
 | `gender` | Пол | значок взрослого |
 | `document` | Document | `none` (у Не заполнен и Ошибка), `id`, `foreign`, `certificate` |
 | `title`, `subtitle`, `fillLabel`, `onFill` | тексты пустой строки | «Взрослый 2», подпись, «Заполнить», действие |
-| `name`, `birthDate`, `detail`, `documentNumber` | тексты | `detail` заменяет строку даты |
+| `name`, `documentNumber` | тексты | имя и номер документа |
 | `trailing` | Trailing | `pencil`, `dots`, `chevron`, `none`; по умолчанию от `state` |
 | `onPress`, `onTrailingPress` | — | строка и кнопка справа |
 | `forcePressed` | — | только для документации и снимков |
@@ -16008,7 +16109,7 @@ import { PassengerRow } from &#39;@mtravel/ui&#39;;
 | Что | В Figma | В коде |
 | --- | --- | --- |
 | Радиус карточки | 20, токена нет | приватная `--_radius: 20px`, ждёт решения (16 или 24) |
-| Высота Выбран | 86 / 102 (на 3 больше Заполнен) | так же; строка растёт на 3 px при выборе |
+| Высота Выбран | 67 / 82 (на 3 больше Заполнен) | так же; строка растёт на 3 px при выборе |
 | Значок загран паспорта | свой, 14 px | `ForeignPassportIcon` по узлу 2097:2007 |
 | Отступ справа у ребёнка | 12 | 12 (у взрослого и младенца 8) |
 | Подписи возраста по умолчанию | Старше 18 лет / Младше 18 лет / Младше 5 лет | так же (Авиа). **Вопрос:** в ЖД по docs/zhd/04 и 10 это «Старше 10 лет», «5 — 10 лет», «До 5 лет». Для Авиа 18 / 5 или ЖД 10 / 5–10? Решает человек; параметр `subtitle` позволяет задать текст |
@@ -16056,16 +16157,17 @@ import { PassengerRow } from &#39;@mtravel/ui&#39;;
       <div class="badges">
         <label for="c-42-components-pill-button-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-42-components-pill-button-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-42-components-pill-button-stories" class="badge ok as-toggle">7 stories</label>
         <label for="c-42-components-pill-button-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
     <div class="meta" title="./src/components/Cell/PillButton.stories.tsx">components-pill-button · ./src/components/Cell/PillButton.stories.tsx</div>
     
-    <div class="hint">PillButton (Figma «Pill button» 1492:366): Type link | white | overlay | accent × Size 14 | 12, Label, Icon left /
-Icon right (12 px), chevron. Size 14: 24 px high, IM-14 S; Size 12: 22 px high, IM-12 S. Padding 4 / 8 (spacing/xs,
-spacing/sm), gap 4, radius/full.
+    <div class="hint">PillButton (Figma «Pill button» 1492:366): Type link | white | overlay | accent × Size 16 | 14 | 12, Label, Icon left /
+Icon right, chevron. Size 16 (v2): 28 px high, IM-16 - Button, padding 4 / 12 (spacing/xs, spacing/md), icons 16.
+Size 14: 24 px high, IM-14 S; Size 12: 22 px high, IM-12 S; both padding 4 / 8 (spacing/xs, spacing/sm), icons 12.
+Gap 4, radius/full.
  - link: control/text/accent, icons control/icon/accent, no fill;
  - white: control/bg/on-surface, control/text/default, icons control/icon/primary — for grey cards and the Snackbar;
  - overlay: control/bg/overlay/default, hairline control/border/overlay/default, blur/bg-4, control/text/selected,
@@ -16128,9 +16230,9 @@ iconLeft?: ReactNode
 iconRight?: ReactNode
 
 /**
- * Figma Size: 14 (default) or 12. Figma has Size 12 for white, overlay and accent.
+ * Figma Size: 14 (default), 16 (v2, not in the product yet) or 12. Figma has Size 12 for white, overlay and accent.
  */
-size?: 14 | 12 = 14
+size?: 16 | 14 | 12 = 14
 
 style?: CSSProperties
 
@@ -16212,6 +16314,28 @@ import { LocationArrowIcon } from '../../icons';</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
+                <span class="ex-name">v2 · Size 16</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">v2 (23 дек 2026): Size 16 — IM-16 - Button, 28 high, padding 4 / 12, icons and chevron 16 (Figma 2265:1096). Not in the product yet.</div>
+              <pre><code>const Size16 = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gap: 6 }}&gt;
+    &lt;Caption&gt;Size=16 · link, white, overlay, accent (28 px, IM-16 - Button)&lt;/Caption&gt;
+    {([&#39;link&#39;, &#39;white&#39;, &#39;overlay&#39;, &#39;accent&#39;] as const).map((variant) =&gt; (
+      &lt;Surface key={variant} variant={variant}&gt;
+        &lt;PillButton variant={variant} size={16} data-v2=&quot;&quot;&gt;Все&lt;/PillButton&gt;
+        &lt;PillButton variant={variant} size={16} chevron&gt;Все&lt;/PillButton&gt;
+        &lt;PillButton variant={variant} size={16} iconLeft={&lt;CircleIcon variant=&quot;solid&quot; size={16} /&gt;}&gt;Заполнить&lt;/PillButton&gt;
+        &lt;PillButton variant={variant} size={14}&gt;Все&lt;/PillButton&gt;
+      &lt;/Surface&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
                 <span class="ex-name">Тест: нажатие</span>
                 <span class="badge ok">story ok</span>
               </div>
@@ -16276,19 +16400,22 @@ import { LocationArrowIcon } from '../../icons';</code></pre>
                 <span class="badge ok">doc ok</span>
               </div>
               <div class="hint">./src/components/Cell/PillButton.mdx</div>
-              <div># Pill Button Маленькая кнопка-таблетка: «Все», «Изменить», «Построить маршрут», действие ...</div>
+              <div># Pill Button Добавлен размер 16: текст IM-16 - Button, высота 28, отступы 4 / 12, иконки ...</div>
               <div class="mdx-content"><pre><code>import { Meta, Canvas, Controls } from &#39;@storybook/addon-docs/blocks&#39;;
 import * as PillStories from &#39;./PillButton.stories&#39;;
 import { MotionTokens, UsedTokens } from &#39;../../docs/DocTables&#39;;
 import css from &#39;./PillButton.module.css?raw&#39;;
+import { Status } from &#39;../../stories/kit/Status&#39;;
 
 &lt;Meta of={PillStories} /&gt;
 
 # Pill Button
 
+&lt;Status value=&quot;changed&quot; since=&quot;23 дек 2026&quot;&gt;Добавлен размер 16: текст IM-16 - Button, высота 28, отступы 4 / 12, иконки 16. В проде его ещё нет. Размеры 14 и 12 не изменились.&lt;/Status&gt;
+
 Маленькая кнопка-таблетка: «Все», «Изменить», «Построить маршрут», действие в [Snackbar](?path=/docs/components-snackbar--документация). Справа в строке её ставит [Cell Disclosure](?path=/docs/components-cell-disclosure--документация) (типы `link`, `pill`, `pill-overlay`). Главное действие экрана — это [Button](?path=/docs/components-button--документация), не таблетка.
 
-Figma: [Pill button 1492:366](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Design-System---Mtravel-2.0?node-id=1492-366): Type link | white | overlay, Label, Show icon left / Icon left, Show icon right / Icon right, Show chevron.
+Figma: [Pill button 1492:366](https://www.figma.com/design/Enj0CUGKB1uJvXiWt7Vu8P/Design-System---Mtravel-2.0?node-id=1492-366): Type link | white | overlay | accent × Size 16 | 14 | 12, Label, Show icon left / Icon left, Show icon right / Icon right, Show chevron.
 
 &lt;Canvas of={PillStories.Playground} /&gt;
 &lt;Controls of={PillStories.Playground} /&gt;
@@ -16320,6 +16447,12 @@ import { PillButton, LocationArrowIcon } from &#39;@mtravel/ui&#39;;
 | Show chevron | `chevron` | chevron-right 12, штрих 1 |
 
 Высота 24, отступы 4 / 8 (`spacing/xs`, `spacing/sm`), между элементами 4, скругление `radius/full`.
+
+### Size 16 · v2
+
+`size={16}`: текст IM-16 - Button, высота 28, отступы 4 / 12 (`spacing/xs`, `spacing/md`), иконки и шеврон 16. Для мест, где таблетка — заметное действие: «Заполнить» в строке пассажира, шапки. В проде пока 14.
+
+&lt;Canvas of={PillStories.Size16} /&gt;
 
 ## Нажатие
 
@@ -18044,7 +18177,7 @@ Radio без RadioGroup работает сам по себе: `checked` и `onC
           8 prop types
         </span>
       </div>
-      <div class="hint">/private/tmp/claude-417604627/s/993564168748/scratchpad/ds-clean/src/components/Radio/Radio.tsx</div>
+      <div class="hint">/private/tmp/claude-417604627/s/269676486150/scratchpad/wt/src/components/Radio/Radio.tsx</div>
       
       <div class="hint">Radio button (Figma 327:1660): 20 px. Not chosen — a grey circle with an inner shadow; chosen — blue with
 a white 8 px dot.
@@ -21707,7 +21840,7 @@ import { Skeleton, SkeletonGroup, LoadingSwap } from &#39;@mtravel/ui&#39;;
           3 prop types
         </span>
       </div>
-      <div class="hint">/private/tmp/claude-417604627/s/993564168748/scratchpad/ds-clean/src/components/Skeleton/Skeleton.tsx</div>
+      <div class="hint">/private/tmp/claude-417604627/s/269676486150/scratchpad/wt/src/components/Skeleton/Skeleton.tsx</div>
       
       <div class="hint">A layout of Skeleton blocks — one loading card, one screen. The diagonal sheen (Figma Shimmer=True) and the moving
 highlight are laid out in the group&#39;s coordinates, so they run across all blocks as ONE band instead of each block
@@ -21740,7 +21873,7 @@ label?: string = &#39;Загрузка&#39;</code></pre>
           5 prop types
         </span>
       </div>
-      <div class="hint">/private/tmp/claude-417604627/s/993564168748/scratchpad/ds-clean/src/components/Skeleton/Skeleton.tsx</div>
+      <div class="hint">/private/tmp/claude-417604627/s/269676486150/scratchpad/wt/src/components/Skeleton/Skeleton.tsx</div>
       
       <div class="hint">Loading → content. While `loading` the skeleton is there; when the data comes, the skeleton fades out fast (150 ms)
 and the content appears in its place softly — it rises 6 px out of a 2 px blur (240 ms ease-out), its first blocks
@@ -26945,16 +27078,18 @@ const meta = {
 export default meta;
 type Story = StoryObj&lt;typeof meta&gt;;
 
-/** A fixed «now» so the examples and the test do not depend on today&#39;s date. */
-const NOW = new Date(2026, 10, 17);
+/** A trip across New Year: 28 дек 2026 — 9 янв 2027. */
+const DEPART = new Date(2026, 11, 28);
+const BACK = new Date(2027, 0, 9);
 const SLOT = new Date(2026, 6, 5, 18, 0); // вс, 5 июл 2026, 18:00
 
 const ROWS: { call: string; result: string; where: string }[] = [
   { call: &#39;formatDate(d)&#39;, result: formatDate(SLOT), where: &#39;Плашка поиска, «Недавно искали», нижняя плашка даты, списки заказов, график платежей M+&#39; },
   { call: &#39;formatDate(d, { weekday: true })&#39;, result: formatDate(SLOT, { weekday: true }), where: &#39;Поле «Когда» (Select), подзаголовок «Дата и время»&#39; },
   { call: &#39;formatDate(d, { weekday: true, time: true })&#39;, result: formatDate(SLOT, { weekday: true, time: true }), where: &#39;Бейдж слота, подзаголовок «Место встречи», «Мои заказы»&#39; },
-  { call: &#39;formatDateRange(a, b)&#39;, result: `${formatDateRange(new Date(2027, 0, 16), new Date(2027, 0, 25))} · ${formatDateRange(new Date(2026, 11, 16), new Date(2027, 0, 25), { now: new Date(2026, 11, 1) })}`, where: &#39;Период в поиске&#39; },
-  { call: &#39;formatDate(d, { year: true })&#39;, result: formatDate(new Date(2027, 11, 5), { year: true }), where: &#39;Дата не в текущем году&#39; },
+  { call: &#39;formatDateRange(a, b)&#39;, result: `${formatDateRange(new Date(2027, 0, 16), new Date(2027, 0, 25))} · ${formatDateRange(DEPART, BACK)}`, where: &#39;Период в поиске; год — только через Новый год&#39; },
+  { call: &#39;formatDate(back, { weekday: true, from })&#39;, result: `${formatDate(new Date(2027, 0, 23), { weekday: true, from: BACK })} · ${formatDate(BACK, { weekday: true, from: DEPART })}`, where: &#39;Поле «Обратно»: в одном году · через Новый год&#39; },
+  { call: &#39;formatDate(d, { year: true })&#39;, result: formatDate(new Date(1992, 2, 14), { year: true }), where: &#39;Дата рождения, документы: год всегда&#39; },
   { call: &#39;formatTime(d)&#39;, result: formatTime(new Date(2026, 6, 5, 8, 5)), where: &#39;Время слота, чипсы времени&#39; },
   { call: &quot;formatDuration(3, &#39;hour&#39;)&quot;, result: `${formatDuration(3, &#39;hour&#39;)} · ${formatDuration(2, &#39;day&#39;)} · ${formatDuration(2.5, &#39;hour&#39;)}`, where: &#39;Длительность экскурсии: атрибут, факт&#39; },
   { call: &#39;formatTravelTime(271)&#39;, result: `${formatTravelTime(271)} · ${formatTravelTime(120)} · ${formatTravelTime(46)}`, where: &#39;Точное время в пути: поезд, перелёт&#39; },
@@ -27005,10 +27140,15 @@ export const FormatTest: Story = {
     await expect(formatDate(new Date(2026, 4, 29))).toBe(&#39;29 мая&#39;);
     await expect(formatDate(new Date(2026, 10, 21))).toBe(&#39;21 ноя&#39;);
     await expect(formatDate(new Date(2027, 11, 5), { year: true })).toBe(&#39;5 дек 2027&#39;);
-    await expect(formatDate(new Date(2027, 11, 5), { year: &#39;auto&#39;, now: NOW })).toBe(&#39;5 дек 2027&#39;);
-    await expect(formatDate(new Date(2026, 11, 5), { year: &#39;auto&#39;, now: NOW })).toBe(&#39;5 дек&#39;);
+    // the year: only for a trip across New Year, once, at its end
+    await expect(formatDate(BACK, { weekday: true })).toBe(&#39;сб, 9 янв&#39;);
+    await expect(formatDate(BACK, { weekday: true, from: DEPART })).toBe(&#39;сб, 9 янв 2027&#39;);
+    await expect(formatDate(BACK, { weekday: true, from: null })).toBe(&#39;сб, 9 янв&#39;);
+    await expect(formatDate(new Date(2027, 0, 23), { weekday: true, from: BACK })).toBe(&#39;сб, 23 янв&#39;);
+    await expect(formatDateRange(DEPART, BACK)).toBe(&#39;28 дек — 9 янв 2027&#39;);
+    await expect(formatDateRange(BACK, new Date(2027, 0, 23))).toBe(&#39;9 — 23 янв&#39;);
     await expect(formatDateRange(new Date(2027, 0, 16), new Date(2027, 0, 25))).toBe(&#39;16 — 25 янв&#39;);
-    await expect(formatDateRange(new Date(2026, 11, 16), new Date(2027, 0, 25))).toBe(&#39;16 дек 2026 — 25 янв 2027&#39;);
+    await expect(formatDateRange(new Date(2026, 11, 16), new Date(2027, 0, 25))).toBe(&#39;16 дек — 25 янв 2027&#39;);
     await expect(formatDateRange(new Date(2026, 10, 16), new Date(2026, 11, 2))).toBe(&#39;16 ноя — 2 дек&#39;);
     await expect(formatTime(new Date(2026, 6, 5, 8, 5))).toBe(&#39;08:05&#39;);
     await expect(formatDuration(3, &#39;hour&#39;)).toBe(&#39;3 часа&#39;);
@@ -27134,8 +27274,9 @@ import {
 formatDate(search.date);                               // 29 мая
 formatDate(slot, { weekday: true });                   // вс, 6 июл
 formatDate(slot, { weekday: true, time: true });       // вс, 6 июл, 18:00
-formatDate(payment.date, { year: &#39;auto&#39; });            // 5 дек 2027, год только если не текущий
-formatDateRange(from, to);                             // 16 — 25 янв, 16 дек — 25 янв
+formatDate(back, { weekday: true, from: depart });     // сб, 9 янв; через Новый год — сб, 9 янв 2027
+formatDate(birthDate, { year: true });                 // 14 мар 1992
+formatDateRange(from, to);                             // 16 — 25 янв; через Новый год — 28 дек — 9 янв 2027
 formatTime(slot);                                      // 18:00
 formatTimeRange(start, end);                           // 08:15 — 08:17
 formatTimeRange(open, close, { phrase: true });        // с 09:00 до 18:00
@@ -27153,13 +27294,26 @@ formatTravelTime(271);                                 // 4 ч 31 мин
 | --- | --- | --- |
 | Дата | 29 мая | плашка поиска, «Недавно искали», карточки маршрутов, список заказов, график платежей M+ |
 | С днём недели | сб, 20 июн | поле «Когда», выбранный слот, карточка поезда, билет, заказ |
-| С годом | 5 дек 2027 | дата не в текущем году |
+| Поле «Обратно», поездка через Новый год | сб, 9 янв 2027 | «Когда» — в декабре, «Обратно» — в январе |
 | Дата рождения | 14 мар 1992 | данные пассажира и документы, год всегда |
 | Период в одном месяце | 20 — 25 июн | поиск на период, туда и обратно |
 | Период в разных месяцах | 29 мая — 2 июн | поиск на период |
-| Период через Новый год | 28 дек 2026 — 3 янв 2027 | поиск на период |
+| Период через Новый год | 28 дек — 9 янв 2027 | поиск на период, туда и обратно |
 | Кнопка календаря, одна дата | Выбрать 6 июл | календарь «Когда» |
 | Кнопка календаря, период | Выбрать 16 — 25 янв | календарь «Когда» |
+| Кнопка календаря, период через Новый год | Выбрать 28 дек — 9 янв 2027 | календарь «Когда» |
+
+### Когда писать год
+
+Год пишем, только если поездка начинается в одном году, а заканчивается в другом. Один раз, у последней даты.
+
+| Сегодня 24 декабря 2026, поездка | «Когда» | «Обратно» | Период |
+| --- | --- | --- | --- |
+| В одну сторону, 9 января | сб, 9 янв | — | 9 янв |
+| 9 — 23 января | сб, 9 янв | сб, 23 янв | 9 — 23 янв |
+| 28 декабря — 9 января | пн, 28 дек | сб, 9 янв 2027 | 28 дек — 9 янв 2027 |
+
+Текущий год не важен: январская поездка без года, даже если её выбирают в декабре. В поле «Обратно» передавайте дату «Когда» в `from`, тогда год появится сам. В данных пассажира и документах год есть всегда.
 
 ## Время
 
@@ -27221,7 +27375,7 @@ formatTravelTime(271);                                 // 4 ч 31 мин
 ## Правила
 
 - **Месяц — только коротко**, без точки: янв, фев, мар, апр, мая, июн, июл, авг, сен, окт, ноя, дек. Полное название месяца бывает только в заголовке месяца календаря («Июль») и во фразе баннера («Скидки с 4 по 18 августа»).
-- **День без нуля в начале:** «2 июн», не «02 июн». Год через пробел, без запятой: «5 дек 2027».
+- **День без нуля в начале:** «2 июн», не «02 июн». Год через пробел, без запятой: «14 мар 1992».
 - **День недели** ставим, когда человек выбирает или проверяет день поездки. В сводках его нет. Коротко и строчными, первым: «вс, 6 июл».
 - **Период** — длинное тире с пробелами: «20 — 25 июн». Общий месяц пишем один раз, в конце.
 - **Время** — 24-часовое, часы и минуты двумя цифрами: «09:00». Дату и время разделяет запятая: «20 июн, 14:00».
@@ -27839,16 +27993,18 @@ const meta = {
 export default meta;
 type Story = StoryObj&lt;typeof meta&gt;;
 
-/** A fixed «now» so the examples and the test do not depend on today&#39;s date. */
-const NOW = new Date(2026, 10, 17);
+/** A trip across New Year: 28 дек 2026 — 9 янв 2027. */
+const DEPART = new Date(2026, 11, 28);
+const BACK = new Date(2027, 0, 9);
 const SLOT = new Date(2026, 6, 5, 18, 0); // вс, 5 июл 2026, 18:00
 
 const ROWS: { call: string; result: string; where: string }[] = [
   { call: &#39;formatDate(d)&#39;, result: formatDate(SLOT), where: &#39;Плашка поиска, «Недавно искали», нижняя плашка даты, списки заказов, график платежей M+&#39; },
   { call: &#39;formatDate(d, { weekday: true })&#39;, result: formatDate(SLOT, { weekday: true }), where: &#39;Поле «Когда» (Select), подзаголовок «Дата и время»&#39; },
   { call: &#39;formatDate(d, { weekday: true, time: true })&#39;, result: formatDate(SLOT, { weekday: true, time: true }), where: &#39;Бейдж слота, подзаголовок «Место встречи», «Мои заказы»&#39; },
-  { call: &#39;formatDateRange(a, b)&#39;, result: `${formatDateRange(new Date(2027, 0, 16), new Date(2027, 0, 25))} · ${formatDateRange(new Date(2026, 11, 16), new Date(2027, 0, 25), { now: new Date(2026, 11, 1) })}`, where: &#39;Период в поиске&#39; },
-  { call: &#39;formatDate(d, { year: true })&#39;, result: formatDate(new Date(2027, 11, 5), { year: true }), where: &#39;Дата не в текущем году&#39; },
+  { call: &#39;formatDateRange(a, b)&#39;, result: `${formatDateRange(new Date(2027, 0, 16), new Date(2027, 0, 25))} · ${formatDateRange(DEPART, BACK)}`, where: &#39;Период в поиске; год — только через Новый год&#39; },
+  { call: &#39;formatDate(back, { weekday: true, from })&#39;, result: `${formatDate(new Date(2027, 0, 23), { weekday: true, from: BACK })} · ${formatDate(BACK, { weekday: true, from: DEPART })}`, where: &#39;Поле «Обратно»: в одном году · через Новый год&#39; },
+  { call: &#39;formatDate(d, { year: true })&#39;, result: formatDate(new Date(1992, 2, 14), { year: true }), where: &#39;Дата рождения, документы: год всегда&#39; },
   { call: &#39;formatTime(d)&#39;, result: formatTime(new Date(2026, 6, 5, 8, 5)), where: &#39;Время слота, чипсы времени&#39; },
   { call: &quot;formatDuration(3, &#39;hour&#39;)&quot;, result: `${formatDuration(3, &#39;hour&#39;)} · ${formatDuration(2, &#39;day&#39;)} · ${formatDuration(2.5, &#39;hour&#39;)}`, where: &#39;Длительность экскурсии: атрибут, факт&#39; },
   { call: &#39;formatTravelTime(271)&#39;, result: `${formatTravelTime(271)} · ${formatTravelTime(120)} · ${formatTravelTime(46)}`, where: &#39;Точное время в пути: поезд, перелёт&#39; },
@@ -27899,10 +28055,15 @@ export const FormatTest: Story = {
     await expect(formatDate(new Date(2026, 4, 29))).toBe(&#39;29 мая&#39;);
     await expect(formatDate(new Date(2026, 10, 21))).toBe(&#39;21 ноя&#39;);
     await expect(formatDate(new Date(2027, 11, 5), { year: true })).toBe(&#39;5 дек 2027&#39;);
-    await expect(formatDate(new Date(2027, 11, 5), { year: &#39;auto&#39;, now: NOW })).toBe(&#39;5 дек 2027&#39;);
-    await expect(formatDate(new Date(2026, 11, 5), { year: &#39;auto&#39;, now: NOW })).toBe(&#39;5 дек&#39;);
+    // the year: only for a trip across New Year, once, at its end
+    await expect(formatDate(BACK, { weekday: true })).toBe(&#39;сб, 9 янв&#39;);
+    await expect(formatDate(BACK, { weekday: true, from: DEPART })).toBe(&#39;сб, 9 янв 2027&#39;);
+    await expect(formatDate(BACK, { weekday: true, from: null })).toBe(&#39;сб, 9 янв&#39;);
+    await expect(formatDate(new Date(2027, 0, 23), { weekday: true, from: BACK })).toBe(&#39;сб, 23 янв&#39;);
+    await expect(formatDateRange(DEPART, BACK)).toBe(&#39;28 дек — 9 янв 2027&#39;);
+    await expect(formatDateRange(BACK, new Date(2027, 0, 23))).toBe(&#39;9 — 23 янв&#39;);
     await expect(formatDateRange(new Date(2027, 0, 16), new Date(2027, 0, 25))).toBe(&#39;16 — 25 янв&#39;);
-    await expect(formatDateRange(new Date(2026, 11, 16), new Date(2027, 0, 25))).toBe(&#39;16 дек 2026 — 25 янв 2027&#39;);
+    await expect(formatDateRange(new Date(2026, 11, 16), new Date(2027, 0, 25))).toBe(&#39;16 дек — 25 янв 2027&#39;);
     await expect(formatDateRange(new Date(2026, 10, 16), new Date(2026, 11, 2))).toBe(&#39;16 ноя — 2 дек&#39;);
     await expect(formatTime(new Date(2026, 6, 5, 8, 5))).toBe(&#39;08:05&#39;);
     await expect(formatDuration(3, &#39;hour&#39;)).toBe(&#39;3 часа&#39;);
@@ -28028,8 +28189,9 @@ import {
 formatDate(search.date);                               // 29 мая
 formatDate(slot, { weekday: true });                   // вс, 6 июл
 formatDate(slot, { weekday: true, time: true });       // вс, 6 июл, 18:00
-formatDate(payment.date, { year: &#39;auto&#39; });            // 5 дек 2027, год только если не текущий
-formatDateRange(from, to);                             // 16 — 25 янв, 16 дек — 25 янв
+formatDate(back, { weekday: true, from: depart });     // сб, 9 янв; через Новый год — сб, 9 янв 2027
+formatDate(birthDate, { year: true });                 // 14 мар 1992
+formatDateRange(from, to);                             // 16 — 25 янв; через Новый год — 28 дек — 9 янв 2027
 formatTime(slot);                                      // 18:00
 formatTimeRange(start, end);                           // 08:15 — 08:17
 formatTimeRange(open, close, { phrase: true });        // с 09:00 до 18:00
@@ -28047,13 +28209,26 @@ formatTravelTime(271);                                 // 4 ч 31 мин
 | --- | --- | --- |
 | Дата | 29 мая | плашка поиска, «Недавно искали», карточки маршрутов, список заказов, график платежей M+ |
 | С днём недели | сб, 20 июн | поле «Когда», выбранный слот, карточка поезда, билет, заказ |
-| С годом | 5 дек 2027 | дата не в текущем году |
+| Поле «Обратно», поездка через Новый год | сб, 9 янв 2027 | «Когда» — в декабре, «Обратно» — в январе |
 | Дата рождения | 14 мар 1992 | данные пассажира и документы, год всегда |
 | Период в одном месяце | 20 — 25 июн | поиск на период, туда и обратно |
 | Период в разных месяцах | 29 мая — 2 июн | поиск на период |
-| Период через Новый год | 28 дек 2026 — 3 янв 2027 | поиск на период |
+| Период через Новый год | 28 дек — 9 янв 2027 | поиск на период, туда и обратно |
 | Кнопка календаря, одна дата | Выбрать 6 июл | календарь «Когда» |
 | Кнопка календаря, период | Выбрать 16 — 25 янв | календарь «Когда» |
+| Кнопка календаря, период через Новый год | Выбрать 28 дек — 9 янв 2027 | календарь «Когда» |
+
+### Когда писать год
+
+Год пишем, только если поездка начинается в одном году, а заканчивается в другом. Один раз, у последней даты.
+
+| Сегодня 24 декабря 2026, поездка | «Когда» | «Обратно» | Период |
+| --- | --- | --- | --- |
+| В одну сторону, 9 января | сб, 9 янв | — | 9 янв |
+| 9 — 23 января | сб, 9 янв | сб, 23 янв | 9 — 23 янв |
+| 28 декабря — 9 января | пн, 28 дек | сб, 9 янв 2027 | 28 дек — 9 янв 2027 |
+
+Текущий год не важен: январская поездка без года, даже если её выбирают в декабре. В поле «Обратно» передавайте дату «Когда» в `from`, тогда год появится сам. В данных пассажира и документах год есть всегда.
 
 ## Время
 
@@ -28115,7 +28290,7 @@ formatTravelTime(271);                                 // 4 ч 31 мин
 ## Правила
 
 - **Месяц — только коротко**, без точки: янв, фев, мар, апр, мая, июн, июл, авг, сен, окт, ноя, дек. Полное название месяца бывает только в заголовке месяца календаря («Июль») и во фразе баннера («Скидки с 4 по 18 августа»).
-- **День без нуля в начале:** «2 июн», не «02 июн». Год через пробел, без запятой: «5 дек 2027».
+- **День без нуля в начале:** «2 июн», не «02 июн». Год через пробел, без запятой: «14 мар 1992».
 - **День недели** ставим, когда человек выбирает или проверяет день поездки. В сводках его нет. Коротко и строчными, первым: «вс, 6 июл».
 - **Период** — длинное тире с пробелами: «20 — 25 июн». Общий месяц пишем один раз, в конце.
 - **Время** — 24-часовое, часы и минуты двумя цифрами: «09:00». Дату и время разделяет запятая: «20 июн, 14:00».
